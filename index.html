@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diodo3D - Impresión y Corte</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --pastel-blue: #AEC6CF;
+            --pastel-green: #B2E2D2;
+            --pastel-pink: #F4C2C2;
+            --text-dark: #4A4A4A;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #FDFDFF;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--pastel-blue);
+            padding: 2rem;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+        }
+
+        .container { padding: 20px; max-width: 800px; margin: auto; }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+        }
+
+        h2 { color: var(--text-dark); border-bottom: 2px solid var(--pastel-green); display: inline-block; }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-3d { background-color: var(--pastel-blue); }
+        .btn-laser { background-color: var(--pastel-green); }
+
+        .info-tag {
+            background: var(--pastel-pink);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .shipping-info {
+            background: #f9f9f9;
+            border-left: 5px solid var(--pastel-blue);
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-size: 30px;
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        footer { text-align: center; padding: 20px; font-size: 0.8rem; color: #999; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 style="margin:0;">Diodo3D</h1>
+    <p>Impresión 3D & Corte Láser</p>
+</header>
+
+<div class="container">
+    
+    <section class="card">
+        <h2>Impresión 3D</h2>
+        <p>Busca un modelo en <b>Cults3D</b>:</p>
+        <div class="search-box">
+            <input type="text" id="cultsSearch" placeholder="Ej: Maceta, Figura, Soporte...">
+            <button class="btn-3d" onclick="searchCults()">Buscar</button>
+        </div>
+        <div class="info-tag">⚠️ No realizamos pintados</div>
+        <p><small>* Se imprime en 1 o 2 colores según disponibilidad de material.</small></p>
+    </section>
+
+    <section class="card">
+        <h2>Corte Láser</h2>
+        <p>Busca vectores gratuitos en <b>3Axis</b>:</p>
+        <div class="search-box">
+            <input type="text" id="axisSearch" placeholder="Ej: Caja, Lámpara, Llavero...">
+            <button class="btn-laser" onclick="searchAxis()">Buscar</button>
+        </div>
+        <div class="info-tag">Material: Madera 3mm</div>
+    </section>
+
+    <section class="card shipping-info">
+        <h3>📍 Entregas y Envíos</h3>
+        <ul>
+            <li><b>Portoviejo:</b> Entregas personales y Delivery.</li>
+            <li><b>Otras ciudades:</b> Envíos por Cooperativa o Servientrega.</li>
+            <li><b>Diseños propios:</b> Si ya tienes el archivo STL o DXF, ¡podemos imprimirlo directamente!</li>
+        </ul>
+    </section>
+
+</div>
+
+<a href="https://wa.me/593994100163?text=Hola%20Diodo3D!%20Ayúdame%20con%20el%20costo%20de%20este%20modelo:%20" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<footer>
+    &copy; 2024 Diodo3D - Portoviejo, Ecuador
+</footer>
+
+<script>
+    // Diccionario para traducir y optimizar búsquedas
+    const translations = {
+        "maceta": "planter",
+        "macetero": "planter",
+        "caja": "box",
+        "lampara": "lamp",
+        "lámpara": "lamp",
+        "llavero": "keychain",
+        "soporte": "stand",
+        "reloj": "clock",
+        "juguete": "toy",
+        "organizador": "organizer"
+    };
+
+    function translateQuery(query) {
+        let lowQuery = query.toLowerCase().trim();
+        return translations[lowQuery] || lowQuery;
+    }
+
+    function searchCults() {
+        const query = document.getElementById('cultsSearch').value;
+        if(query) {
+            const translated = translateQuery(query);
+            // URL corregida con parámetro only_free
+            window.open(`https://cults3d.com/es/b%C3%BAsqueda?only_free=true&q=${translated}`, '_blank');
+        }
+    }
+
+    function searchAxis() {
+        const query = document.getElementById('axisSearch').value;
+        if(query) {
+            const translated = translateQuery(query);
+            // Añade '3mm' a la búsqueda para asegurar compatibilidad de encastres
+            const specificQuery = `${translated} 3mm`;
+            window.open(`https://3axis.co/free-vectors/${specificQuery}`, '_blank');
+        }
+    }
+</script>
+
+</body>
+</html>
